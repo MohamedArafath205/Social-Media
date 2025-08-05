@@ -27,16 +27,13 @@ class FeedViewModel extends StateNotifier<List<Post>> {
     try {
       final newPosts = await _service.fetchPosts(_currentType);
       
-      // For video feed, just update the posts
       if (_currentType == FeedType.video) {
         state = newPosts;
       } else {
-        // For regular posts, add new posts to existing ones
         state = [...state, ...newPosts];
       }
     } catch (e) {
       print('Error refreshing feed: $e');
-      // Keep existing state if refresh fails
     } finally {
       _isLoading = false;
     }
@@ -57,11 +54,9 @@ class FeedViewModel extends StateNotifier<List<Post>> {
     try {
       final newPosts = await _service.fetchPosts(_currentType);
       
-      // For video feed, just refresh existing posts
       if (_currentType == FeedType.video) {
         state = newPosts;
       } else {
-        // For regular posts, append new posts to existing ones
         state = [...state, ...newPosts];
       }
     } catch (e) {

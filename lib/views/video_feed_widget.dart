@@ -103,7 +103,7 @@ class _VideoFeedWidgetState extends State<VideoFeedWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final post = widget.posts[_currentIndex % 2]; // Always get valid post index
+    final post = widget.posts[_currentIndex % 2]; 
 
     return GestureDetector(
       onVerticalDragEnd: (details) {
@@ -113,11 +113,10 @@ class _VideoFeedWidgetState extends State<VideoFeedWidget> {
           _onSwipeUp();
         }
       },
-      behavior: HitTestBehavior.opaque, // allows swipe anywhere
+      behavior: HitTestBehavior.opaque, 
       child: Stack(
         fit: StackFit.expand,
         children: [
-          // Background Video or Loader
           if (_isInitialized && _videoController != null)
             FittedBox(
               fit: BoxFit.cover,
@@ -130,7 +129,6 @@ class _VideoFeedWidgetState extends State<VideoFeedWidget> {
           else
             const Center(child: CircularProgressIndicator()),
 
-          // Text Overlay
           Align(
             alignment: const Alignment(-1, 0.7),
             child: Padding(
@@ -160,7 +158,6 @@ class _VideoFeedWidgetState extends State<VideoFeedWidget> {
             ),
           ),
 
-          // Play/Pause Button
           Positioned(
             bottom: 40,
             left: 20,
